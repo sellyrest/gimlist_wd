@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game List</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div data-include="../components/navbar.html"></div>
+
+<div class="game-section">
+  <h4 class="category-title">Popular Games</h4>
+  <div class="game-row">
+    <a href="/components/game_detail.html#coffe-talk" class="game-card">
+      <img src="../assets/img/coffe-talk1/coffe_talk.webp" alt="Coffe Talk">
+      <h5>Coffe Talk</h5>
+      <p>a cozy Indonesian visual novel</p>
+    </a>
+    <a href="components/game_detail.html#coffe-talk-eps2" class="game-card">
+      <img src="../assets/img/coffe-talk2/icon-ct2.webp" alt="Coffe Talk Eps 2">
+      <h5>Coffee Talk Episode 2: Hibiscus & Butterfly</h5>
+      <p>An adventure through mystical islands of Indonesia.</p>
+    </a>
+    <a href="components/game_detail.html#spaceforunbound" class="game-card">
+      <img src="../assets/img/spaceunbound/SPaceFOrUnbound.webp" alt="A Space For the Unbound">
+      <h5>A Space For the Unbound</h5>
+      <p>A slice-of-life adventure game set in rural Indonesia during the late 1990s.</p>
+    </a>
+  </div>
+</div>
+
+<div class="game-section">
+  <h4 class="category-title">Trending Now</h4>
+  <div class="game-row">
+    <a href="components/game_detail.html#troublemaker1" class="game-card">
+      <img src="../assets/img/troublemaker-1/troublemaker1.webp" alt="Troublemaker 1">
+      <h5>Troublemaker 1</h5>
+      <p>A futuristic action-RPG from local creators.</p>
+    </a>
+    <a href="components/game_detail.html#ec2" class="game-card">
+      <img src="../assets/img/epic-con-2/EC2.webp" alt="EC 2">
+      <h5>Epic Conquest 2</h5>
+      <p>Stealth tactics and mysterious city syndicates.</p>
+    </a>
+    <a href="components/game_detail.html#mylovelydaughter" class="game-card">
+      <img src="../assets/img/my-lovely-daughter/mylovely.webp" alt="My Lovely Daughter">
+      <h5>My Lovely Daughter</h5>
+      <p>Hyper-speed racing in glowing cityscapes.</p>
+    </a>
+  </div>
+</div>
+
+<div class="game-section">
+  <h4 class="category-title">Upcoming Releases</h4>
+  <div class="game-row">
+    <a href="components/game_detail.html#potionpermit" class="game-card">
+      <img src="../assets/img/permit/perimitpoison.webp" alt="Potion Permit">
+      <h5>Potion Permit</h5>
+      <p>Unravel forgotten myths of ancient Nusantara.</p>
+    </a>
+    <a href="components/game_detail.html#escapenaraka" class="game-card">
+      <img src="../assets/img/escapenaraka/Escape_from_Naraka_cover.webp" alt="EFN">
+      <h5>Escape From Naraka</h5>
+      <p>Battle your way through space colonies.</p>
+    </a>
+    <a href="components/game_detail.html#pamali" class="game-card">
+      <img src="../assets/img/pamali/Pamali.webp" alt="Pamali">
+      <h5>Pamali</h5>
+      <p>Survive in a world where technology rewrites humanity.</p>
+    </a>
+  </div>
+</div>
+
+    <script>
+    document.querySelectorAll('[data-include]').forEach(el => {
+      fetch(el.getAttribute('data-include'))
+        .then(response => response.text())
+        .then(data => el.innerHTML = data);
+    });
+  </script>
+</body>
+</html>
