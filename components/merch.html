@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merchandise</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="navbarContainer" data-include="/components/navbar.html"></div>
+
+  <section class="merch-page">
+    <div class="container">
+      <h3 class="section-title">Merchandise</h3>
+      <div class="merch-search-box">
+        <input type="text" id="merchSearch" placeholder="Search merchandise...">
+      </div>
+
+      <div class="merch-categories">
+        <button class="cat-btn active" data-category="all">All</button>
+        <button class="cat-btn" data-category="clothes">Clothes</button>
+        <button class="cat-btn" data-category="keychain">Keychain</button>
+        <button class="cat-btn" data-category="jacket">Jacket</button>
+        <button class="cat-btn" data-category="hoodie">Hoodie</button>
+        <button class="cat-btn" data-category="sticker">Sticker</button>
+        <button class="cat-btn" data-category="totebag">Tote Bag</button>
+      </div>
+
+      <div class="merch-grid">
+        <div class="merch-card open-popup"
+             data-category="clothes"
+             data-name="Strawberry T-Shirt"
+             data-price="120000"
+             data-img="/assets/img/merch/clothes/merch_clothes.jpg"
+             data-variants='["S","M","L","XL"]'>
+          <img src="/assets/img/merch/clothes/merch_clothes.jpg" alt="">
+          <h4>Strawberry T-Shirt</h4>
+          <p class="price">Rp 120.000</p>
+          <p class="location">Jakarta</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="clothes"
+            data-name="Cute Jersey"
+            data-price="200000"
+            data-img="/assets/img/merch/clothes/clothes_2.jpg"
+            data-variants='["S","M","L","XL"]'>
+            <img src="/assets/img/merch/clothes/clothes_2.jpg" alt="">
+            <h4>Cute Jersey</h4>
+            <p class="price">Rp 200.000</p>
+            <p class="location">Bandung</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="keychain"
+            data-name="Keychain Char"
+            data-price="30000"
+            data-img="/assets/img/merch/keychain/keychain_1.jpg"
+            data-variants='["A","B","C","D"]'>
+            <img src="/assets/img/merch/keychain/keychain_1.jpg" alt="">
+            <h4>Keychain Char</h4>
+            <p class="price">Rp 30.000</p>
+            <p class="location">Jakarta</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="jacket"
+            data-name="Jacket Troublemaker"
+            data-price="270000"
+            data-img="/assets/img/merch/jacket/jacket_1.webp"
+            data-variants='["S","M","L","XL"]'>
+            <img src="/assets/img/merch/jacket/jacket_1.webp" alt="">
+            <h4>Jacket Troublemaker</h4>
+            <p class="price">Rp 270.000</p>
+            <p class="location">Tangerang</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="clothes"
+            data-name="T-shirt Troublemaker"
+            data-price="150000"
+            data-img="/assets/img/merch/clothes/clothes_4.webp"
+            data-variants='["S","M","L","XL"]'>
+            <img src="/assets/img/merch/clothes/clothes_4.webp" alt="">
+            <h4>T-shirt Troublemaker</h4>
+            <p class="price">Rp 150.000</p>
+            <p class="location">Bandung</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="sticker"
+            data-name="Sticker Pack"
+            data-price="20000"
+            data-img="/assets/img/merch/sticker/sticker_1.jpg"
+            data-variants='["A","B","C","D"]'>
+            <img src="/assets/img/merch/sticker/sticker_1.jpg" alt="">
+            <h4>Sticker Pack</h4>
+            <p class="price">Rp 20.000</p>
+            <p class="location">Bekasi</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="totebag"
+            data-name="Tote Bag"
+            data-price="85000"
+            data-img="/assets/img/merch/totebag/totebag_1.jpg"
+            data-variants='["A","B","C","D"]'>
+            <img src="/assets/img/merch/totebag/totebag_1.jpg" alt="">
+            <h4>Tote Bag</h4>
+            <p class="price">Rp 85.000</p>
+            <p class="location">Cikarang</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="hoodie"
+            data-name="Hoodie Gamer"
+            data-price="270000"
+            data-img="/assets/img/merch/hoodie/hoodie.jpg"
+            data-variants='["S","M","L","XL"]'>
+            <img src="/assets/img/merch/hoodie/hoodie.jpg" alt="">
+            <h4>Hoodie Gamer</h4>
+            <p class="price">Rp 270.000</p>
+            <p class="location">Tangerang</p>
+        </div>
+
+        <div class="merch-card open-popup"
+            data-category="hoodie"
+            data-name="Black Hoodie"
+            data-price="180000"
+            data-img="/assets/img/merch/hoodie/hoodie_2.webp"
+            data-variants='["S","M","L","XL"]'>
+            <img src="/assets/img/merch/hoodie/hoodie_2.webp" alt="">
+            <h4>Black Hoodie</h4>
+            <p class="price">Rp 180.000</p>
+            <p class="location">Tangerang</p>
+        </div>
+      </div>
+  </section>
+
+  <div id="checkoutOverlay" style="display:none;">
+    <div class="checkout-popup merch-detail-popup">
+      <span class="close-popup">&times;</span>
+      <form id="purchaseForm" class="detail-form" novalidate>
+        <div class="detail-header">
+          <div class="detail-image"><img id="detailImg" src=""></div>
+          <div class="detail-info">
+            <h2 id="detailName"></h2>
+            <p class="detail-price" id="detailPrice"></p>
+
+            <label>Variant</label>
+            <select id="detailVariant" required></select>
+            <small class="error" id="variantErr"></small>
+
+            <label>Quantity</label>
+            <input type="number" id="detailQty" min="1" value="1" required>
+            <small class="error" id="qtyErr"></small>
+
+            <button id="popupAddToCart" type="submit" class="checkout-btn addCart">Add to Cart</button>
+          </div>
+        </div>
+
+        <h3 class="recommended-title">Recommended</h3>
+        <div class="recommended-row" id="recommendedRow">
+          <p class="empty-recommend">No recommended items available.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="/js/include.js"></script>
+  <script src="/js/merch-filter.js"></script>
+  <script src="/js/add-to-cart.js"></script>
+  <script src="/js/recommend.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
+
+</body>
+</html>

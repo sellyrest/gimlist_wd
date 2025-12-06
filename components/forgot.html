@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="navbarContainer" data-include="/components/navbar.html"></div>
+
+  <div class="login-container">
+    <div class="logo"><h1>Forgot Password</h1></div>
+    
+    <form id="forgotForm" method="post" novalidate>
+      <div class="form-group">
+        <label for="forgotEmail">Email</label>
+        <input type="email" id="forgotEmail" name="email" placeholder="Enter your email address" required>
+        <small class="error" id="forgotErr"></small>
+      </div>
+      <div class="button-group">
+        <button type="submit" id="submitBtn" class="btn">Send Reset Link</button>
+      </div>
+    </form>
+    
+    <p class="footer-text">Remembered? <a href="/components/signin.html">Sign in</a></p>
+  </div>
+
+  <footer class="footer">
+    <div class="container"><p>© 2025 Gimlist</p></div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="/js/include.js"></script>
+  <script src="/js/forgot.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
+
+</body>
+</html>

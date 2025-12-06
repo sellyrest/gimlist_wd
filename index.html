@@ -4,26 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Gimlist — Indonesian Game Releases</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
   <script src="https://unpkg.com/feather-icons"></script>
 </head>
 <body>
-  <div data-include="components/navbar.html"></div>
-
+  <div id="navbarContainer" data-include="/components/navbar.html"></div>
   <header class="site-header">
     <section id="new" class="hero">
       <div class="hero-content">
         <div class="hero-text">
           <h2 class="title">New Release — <span class="accent">Troublemaker 2</span></h2>
           <p class="lead">
-            Continue Budi’s journey in <strong>Troublemaker 2</strong> — an action-packed beat ’em up adventure
-            that expands his story beyond high school. Face rival schools, explore a wider world, and uncover
-            deeper conflicts about loyalty, friendship, and redemption in this Indonesian-made sequel.
+            Continue Budi’s journey in <strong>Troublemaker 2</strong> — an action-packed beat ’em up adventure !
           </p>
           <a class="btn" href="https://youtu.be/GsVWgvgdgFY?si=xcVsweDgTH22-3vC" target="_blank">Watch Trailer</a>
         </div>
-        <div class="hero-character" >
-          <img src="./assets/img/troublemaker-2/budi.webp" alt="Budi from Troublemaker 2" class="float-char ">
+        <div class="hero-character">
+          <img src="./assets/img/troublemaker-2/budi.webp" alt="Budi from Troublemaker 2" class="float-char">
         </div>
       </div>
     </section>
@@ -33,30 +30,64 @@
     <section id="list" class="games">
       <div class="container">
         <h3 class="section-title">Game List</h3>
-        <div data-include="components/game_list.html"></div>
+        <div data-include="/components/game_list.html"></div>
       </div>
     </section>
 
     <section id="about" class="about">
-      <div class="container">
+      <div class="container about-container">
         <h3 class="section-title">About Gimlist</h3>
-        <p>Gimlist is a community-driven platform that showcases the best Indonesian-made games. From indie adventures to futuristic shooters, we bring you insights, trailers, and behind-the-scenes stories straight from local developers.</p>
-        <p>Our goal is to support the Indonesian gaming scene by providing a space where players and creators connect through passion, creativity, and innovation.</p>
+        <div class="about-content">
+          <div class="about-text">
+            <p>Gimlist is a <strong>community-driven platform</strong> that showcases the best Indonesian-made games. From indie adventures to futuristic shooters, we bring you insights, trailers, and behind-the-scenes stories straight from local developers.</p> <p>Our goal is to support the Indonesian gaming scene by providing a space where players and creators connect through <strong>passion, creativity, and innovation</strong>.</p>
+          </div>
+          <div class="about-image">
+            <img src="./assets/img/about-sec.jpg" alt="Indonesian gaming illustration">
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="contact" class="contact">
-      <div class="container">
+      <div class="container contact-container">
         <h3 class="section-title">Contact Us</h3>
-        <p>Have a game you’d like featured? Get in touch with our team!</p>
-        <form class="contact-form">
-          <input type="text" placeholder="Your Name" required>
-          <input type="email" placeholder="Your Email" required>
-          <textarea placeholder="Your Message" required></textarea>
-          <button type="submit" class="btn">Send Message</button>
-        </form>
+        <div class="contact-content">
+          <div class="contact-info">
+            <p>Have a game you’d like featured? Get in touch with our team!</p>
+            <ul class="contact-details">
+              <li><strong>Email:</strong> gimlist@gmail.com</li>
+              <li><strong>Phone:</strong> +62 812 3456 7890</li>
+              <li><strong>Address:</strong> Jakarta, Indonesia</li>
+            </ul>
+          </div>
+
+          <div class="contact-form-wrapper">
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contactName">Your Name</label>
+                <input id="contactName" type="text" placeholder="Your name" required>
+                <small class="error" id="contactNameErr"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="contactEmail">Your Email</label>
+                <input id="contactEmail" type="email" placeholder="you@example.com" required>
+                <small class="error" id="contactEmailErr"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" placeholder="Write your message" required></textarea>
+                <small class="error" id="contactMessageErr"></small>
+              </div>
+
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
+    
   </main>
   
   <footer class="footer">
@@ -66,14 +97,10 @@
     </div>
   </footer>
 
-  <!-- js -->
-  <script>
-    document.querySelectorAll('[data-include]').forEach(el => {
-      fetch(el.getAttribute('data-include'))
-        .then(response => response.text())
-        .then(data => el.innerHTML = data);
-    });
-  </script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="/js/include.js"></script>
+  <script src="/js/contact.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
 
 </body>
 </html>

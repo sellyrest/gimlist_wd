@@ -1,66 +1,54 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <style>
-        .login-container {
-            background: #1b1f28;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div data-include="/components/navbar.html"></div>
-    
-    <div class="login-container">
-        <div class="logo">
-            <h1>Sign In</h1>
-        </div>
-        
-        <form id="loginForm" action="#" method="post">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" placeholder="Enter your username" required>
-            </div>
-            
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Enter your password" required>
-            </div>
-            
-            <div class="remember-me">
-                <input type="checkbox" id="remember" name="remember">
-                <label for="remember">Remember Me</label>
-            </div>
-            
-            <div class="button-group">
-                <button type="submit">Login</button>
-                <button type="button" class="secondary-btn">Regist</button>
-            </div>
-        </form>
-        
-        <p class="footer-text">
-            Forgot password? <a href="/index.html">Reset here</a>
-        </p>
-    </div>
+    <div id="navbarContainer" data-include="/components/navbar.html"></div>
 
-    <!-- footer -->
-    <footer class="footer">
-    <div class="container">
-      <p>© 2025 Gimlist — Made with passion for Indonesian gamers.</p>
-      <p class="muted">Follow us on <a href="#">Instagram</a> • <a href="#">Twitter</a> • <a href="#">YouTube</a></p> 
-    </div>
+  <div class="login-container">
+    <div class="logo"><h1>Sign In</h1></div>
+    
+    <form id="loginForm" method="post" novalidate>
+      <div class="form-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+        <small class="error" id="loginErr"></small>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
+      
+      <div class="remember-me">
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember">Remember Me</label>
+      </div>
+      
+      <div class="button-group">
+        <button type="submit" class="btn">Login</button>
+        <button type="button" class="secondary-btn" onclick="window.location.href='/components/signup.html'">Register</button>
+      </div>
+    </form>
+    <p id="loginErr" class="error-text"></p>
+
+    <p class="footer-text">
+      Forgot password? <a href="/components/forgot.html">Reset here</a>
+    </p>
+  </div>
+
+  <footer class="footer">
+    <div class="container"><p>© 2025 Gimlist</p></div>
   </footer>
 
-  <!-- js -->
-  <script>
-    document.querySelectorAll('[data-include]').forEach(el => {
-      fetch(el.getAttribute('data-include'))
-        .then(response => response.text())
-        .then(data => el.innerHTML = data);
-    });
-  </script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="/js/include.js"></script>
+  <script src="/js/signin.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
+
 </body>
 </html>

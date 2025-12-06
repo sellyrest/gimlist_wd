@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="navbarContainer" data-include="/components/navbar.html"></div>
+
+  <section class="cart-page">
+    <div class="cart-container">
+      <h2 class="cart-title">Your Cart</h2>
+      <div class="cart-content">
+        <div id="cartList" class="cart-list"></div>
+
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rp 0</span></div>
+          <div class="summary-row"><span>Discount (20%)</span><span id="discount" class="discount">-Rp 0</span></div>
+          <div class="summary-row"><span>Delivery Fee</span><span id="deliveryFee">Rp 15.000</span></div>
+          <hr>
+          <div class="summary-total"><span>Total</span><span id="total">Rp 0</span></div>
+          <button id="openPayment" class="checkout-btn">Go to Checkout →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<div id="paymentModal" class="payment-modal">
+    <div class="payment-content">
+      <span id="closePayment" class="close-payment">×</span>
+  
+      <form id="paymentForm" class="payment-form" novalidate>
+        <h2>Payment Details</h2>
+  
+        <div class="pay-row">
+          <label>Name on Card</label>
+          <input id="cardName" type="text" placeholder="John Doe" required>
+          <small class="error" id="cardNameErr"></small>
+        </div>
+  
+        <div class="pay-row">
+          <label>Card Number</label>
+          <input id="cardNumber" type="text" placeholder="1234567812345678" maxlength="19" required>
+          <small class="error" id="cardNumberErr"></small>
+        </div>
+  
+        <div class="row-2">
+          <div class="pay-row">
+            <label>Expiration</label>
+            <input id="expDate" type="text" placeholder="MM/YY" required>
+            <small class="error" id="expErr"></small>
+          </div>
+  
+          <div class="pay-row">
+            <label>CVV</label>
+            <input id="cvv" type="text" placeholder="123" maxlength="4" required>
+            <small class="error" id="cvvErr"></small>
+          </div>
+        </div>
+  
+        <button id="confirmPayment" type="submit" class="confirm-btn">
+          Confirm Payment
+        </button>
+      </form>
+    </div>
+</div>
+  
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="/js/include.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
+
+</body>
+</html>

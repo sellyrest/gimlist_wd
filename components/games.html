@@ -8,10 +8,8 @@
 
 </head>
 <body>
-    <!-- navbar -->
-    <div data-include="../components/navbar.html"></div>
+  <div id="navbarContainer" data-include="/components/navbar.html"></div>
 
-    <!-- properties -->
     <div class="game-section">
   <h4 class="category-title">All Games</h4>
   <div class="game-row">
@@ -63,7 +61,7 @@
   </div>
     </div>
 
-<!-- footer -->
+
     <footer class="footer">
     <div class="container">
       <p>© 2025 Gimlist — Made with passion for Indonesian gamers.</p>
@@ -72,13 +70,21 @@
     </footer>
 
     
-    <!-- js -->
+    <script src="/js/include.js"></script>
+    <script src="/js/toggleNavbar.js"></script>
+
     <script>
-    document.querySelectorAll('[data-include]').forEach(el => {
-      fetch(el.getAttribute('data-include'))
-        .then(response => response.text())
-        .then(data => el.innerHTML = data);
-    });
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll('[data-include]').forEach(el => {
+          const file = el.getAttribute('data-include');
+          fetch(file)
+            .then(resp => resp.text())
+            .then(html => {
+              el.innerHTML = html;
+              toggleNavbar();
+            });
+        });
+      });
     </script>
 </body>
 </html>

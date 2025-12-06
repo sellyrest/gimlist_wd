@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div data-include="../components/navbar.html"></div>
+  <div id="navbarContainer" data-include="/components/navbar.html"></div>
 
 <div class="game-section">
   <h4 class="category-title">Popular Games</h4>
@@ -72,12 +72,19 @@
   </div>
 </div>
 
-    <script>
+<script src="/js/include.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('[data-include]').forEach(el => {
-      fetch(el.getAttribute('data-include'))
-        .then(response => response.text())
-        .then(data => el.innerHTML = data);
+      const file = el.getAttribute('data-include');
+      fetch(file)
+        .then(resp => resp.text())
+        .then(html => {
+          el.innerHTML = html;
+          toggleNavbar();
+        });
     });
-  </script>
+  });
+</script>
 </body>
 </html>
